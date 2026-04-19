@@ -1,13 +1,24 @@
 require('dotenv').config();
 const express = require('express');
 const cors = require('cors');
+const path = require('path');
 
 const app = express();
-const PORT = process.env.PORT || 3001;
+const PORT = process.env.PORT || 3000;
 
+// Middleware
 app.use(cors());
 app.use(express.json());
 
+// ✅ Serve static files (HTML, CSS, JS)
+app.use(express.static(__dirname));
+
+// ✅ Home route (IMPORTANT FIX)
+app.get('/', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
+
+// ✅ API route
 app.post('/api/generate-image', async (req, res) => {
   const { prompt } = req.body;
   const CLIP = process.env.CLIP;
@@ -39,6 +50,7 @@ app.post('/api/generate-image', async (req, res) => {
   }
 });
 
+// Start server
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
