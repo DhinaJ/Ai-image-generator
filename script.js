@@ -16,7 +16,7 @@ async function generateImage() {
   downloadBtn.style.display = "none";
 
   try {
-    const response = await fetch("http://localhost:3001/api/generate-image", {
+    const response = await fetch("/api/generate-image", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
